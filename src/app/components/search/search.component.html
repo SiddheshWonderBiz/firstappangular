@@ -1,0 +1,14 @@
+<!-- Search bar for filtering by name, city, or state -->
+<div class="search-bar">
+  <!-- Input field bound to searchTerm, triggers onSearch on input -->
+  <input
+    type="text"
+    placeholder="Search by name, city, or state..."
+    [(ngModel)]="searchTerm"
+    (input)="onSearch()"
+  />
+  <!-- Search button triggers onSearch on click -->
+  <button (click)="onSearch()">
+    <i class="fas fa-search"></i>
+  </button>
+</div>

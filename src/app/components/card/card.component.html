@@ -1,0 +1,28 @@
+<!-- Card Component: Displays house details -->
+<div class="card">
+  <div class="card-img-wrapper">
+    <!-- House photo -->
+    <img [src]="house.photo" [alt]="house.name">
+  </div>
+  <div class="card-body">
+    <!-- House name -->
+    <h5 class="card-title">{{ house.name }}</h5>
+    <!-- Location (city and state) -->
+    <p class="card-text">{{ house.city }}, {{ house.state }}</p>
+    <!-- House rating with star icon -->
+    <p class="card-text">Rating: {{ house.rating }} ⭐</p>
+    <!-- House price -->
+    <p class="card-text">Price: ${{ house.price }}</p>
+    <div class="mt-2">
+      <!-- Amenities: show icon if available -->
+      <!-- WiFi amenity -->
+      <span *ngIf="house.wifi" class="me-2"><i class="fas fa-wifi"></i></span>
+      <!-- Pool amenity -->
+      <span *ngIf="house.pool" class="me-2"><i class="fas fa-swimming-pool"></i></span>
+      <!-- Parking amenity -->
+      <span *ngIf="house.parking" class="me-2"><i class="fas fa-car"></i></span>
+      <!-- Breakfast amenity -->
+      <span *ngIf="house.breakfast" class="me-2"><i class="fas fa-coffee"></i></span>
+    </div>
+  </div>
+</div>

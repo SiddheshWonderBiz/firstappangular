@@ -1,0 +1,65 @@
+<!-- Main container: Show details if 'house' exists, else show 'notFound' template -->
+<div *ngIf="house; else notFound" class="details-container">
+  <!-- Hero Image Section -->
+  <div class="details-hero">
+    <img [src]="house.photo" [alt]="house.name" />
+  </div>
+
+  <!-- Content Section -->
+  <div class="details-content">
+    <!-- Header Info -->
+    <div class="details-header">
+      <h1>{{ house.name }}</h1>
+      <p class="location">
+        <span class="location-icon">📍</span>
+        {{ house.city }}, {{ house.state }}
+      </p>
+    </div>
+
+    <!-- Price and Rating Grid -->
+    <div class="details-info-grid">
+      <div class="info-card price-card">
+        <span class="info-label">Price</span>
+        <span class="info-value price">${{ house.price }}</span>
+      </div>
+      <div class="info-card rating-card">
+        <span class="info-label">Rating</span>
+        <span class="info-value rating">{{ house.rating }} ⭐</span>
+      </div>
+    </div>
+
+    <!-- Amenities Section -->
+    <div class="details-amenities">
+      <h3>Amenities</h3>
+      <div class="amenities-grid">
+        <div *ngIf="house.wifi" class="amenity-badge">WiFi</div>
+        <div *ngIf="house.pool" class="amenity-badge">Pool</div>
+        <div *ngIf="house.parking" class="amenity-badge">Parking</div>
+        <div *ngIf="house.breakfast" class="amenity-badge">Breakfast</div>
+      </div>
+    </div>
+
+    <!-- Interested Toggle Button -->
+    <div class="interested-section">
+      <button class="interested-btn" (click)="toggleInterest()">
+        {{ isInterested ? 'Hide Contact Form' : 'I am Interested' }}
+      </button>
+    </div>
+
+    <!-- Contact Form: show only if user is interested -->
+    <div class="details-contact" *ngIf="isInterested">
+      <app-contact></app-contact>
+    </div>
+  </div>
+</div>
+
+<!-- Template shown if 'house' is not found -->
+<ng-template #notFound>
+  <div class="not-found-container">
+    <div class="not-found-content">
+      <span class="not-found-icon">🏠</span>
+      <h2>House Not Found</h2>
+      <p>Sorry, we couldn't find the property you're looking for.</p>
+    </div>
+  </div>
+</ng-template>

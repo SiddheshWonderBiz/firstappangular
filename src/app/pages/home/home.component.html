@@ -1,0 +1,15 @@
+<!-- Search component with event binding for search changes -->
+<app-search (searchChange)="onSearch($event)"></app-search>
+
+<!-- Card list displaying filtered houses -->
+<div class="card-list">
+  <!-- Loop through each filtered house and create a link to its details page -->
+  <a
+    *ngFor="let house of filteredHouses"
+    [routerLink]="['/details', house.id]"
+    style="text-decoration: none; color: inherit;"
+  >
+    <!-- Display house information using the app-card component -->
+    <app-card [house]="house"></app-card>
+  </a>
+</div>
